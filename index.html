@@ -30,9 +30,22 @@
       line-height: 1.75;
       -webkit-text-size-adjust: 100%;
     }
+    .hero-banner {
+      width: 100%;
+      max-height: 380px;
+      overflow: hidden;
+      background: #f3f4f6;
+    }
+    .hero-banner img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
     header {
       background: #ffffff;
-      padding: 40px 16px 28px;
+      padding: 36px 16px 28px;
       text-align: center;
       max-width: 960px;
       margin: 0 auto;
@@ -141,7 +154,25 @@
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 22px 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .feature-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f3f4f6;
+      overflow: hidden;
+    }
+    .feature-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .feature-card-body {
+      padding: 18px 20px 22px;
+      flex: 1;
     }
     .feature-num {
       display: inline-block;
@@ -367,7 +398,8 @@
       }
     }
     @media (max-width: 600px) {
-      header { padding: 26px 14px 20px; }
+      .hero-banner img { height: 220px; }
+      header { padding: 24px 14px 20px; }
       header h1 { font-size: 21px; }
       header p.lead { font-size: 14px; text-align: left; }
       .band { padding: 24px 12px; }
@@ -389,6 +421,9 @@
   </style>
 </head>
 <body>
+  <div class="hero-banner">
+    <img src="hero.jpg" alt="明るい部屋に設置された介護ベッドのイメージ">
+  </div>
   <header>
     <p class="proposal-tag">ウェルランド市川からの新しいご提案</p>
     <h1>高品質な「中古福祉用具」の<br>販売をはじめました。</h1>
@@ -412,19 +447,34 @@
     <p class="section-sub">レンタル事業で培った経験と専門知識で、安心してお使いいただける用具をお届けします。</p>
     <div class="features-grid">
       <div class="feature-card">
-        <span class="feature-num">ポイント 1</span>
-        <h3>プロによる徹底メンテナンス</h3>
-        <p>レンタル事業で培ったノウハウを活かし、専門スタッフがしっかりと点検・洗浄・消毒を行っています。安心してすぐにお使いいただけます。</p>
+        <div class="feature-img">
+          <img src="feature-maintenance.jpg" alt="専門スタッフによる車いすの点検・洗浄・消毒" loading="lazy">
+        </div>
+        <div class="feature-card-body">
+          <span class="feature-num">ポイント 1</span>
+          <h3>プロによる徹底メンテナンス</h3>
+          <p>レンタル事業で培ったノウハウを活かし、専門スタッフがしっかりと点検・洗浄・消毒を行っています。安心してすぐにお使いいただけます。</p>
+        </div>
       </div>
       <div class="feature-card">
-        <span class="feature-num">ポイント 2</span>
-        <h3>お求めやすい価格設定</h3>
-        <p>高品質な用具を、中古ならではのリーズナブルな価格でご提供。ご家庭の経済的なご負担を軽減するお手伝いをいたします。</p>
+        <div class="feature-img">
+          <img src="feature-price.jpg" alt="整備された中古の車いすと歩行器" loading="lazy">
+        </div>
+        <div class="feature-card-body">
+          <span class="feature-num">ポイント 2</span>
+          <h3>お求めやすい価格設定</h3>
+          <p>高品質な用具を、中古ならではのリーズナブルな価格でご提供。ご家庭の経済的なご負担を軽減するお手伝いをいたします。</p>
+        </div>
       </div>
       <div class="feature-card">
-        <span class="feature-num">ポイント 3</span>
-        <h3>専門員による最適なご提案</h3>
-        <p>「どの用具が合うかわからない」という場合もご安心ください。身体状況や住環境に合わせて、最適な用具選びをサポートします。</p>
+        <div class="feature-img">
+          <img src="feature-consult.jpg" alt="専門員による福祉用具選びのご相談" loading="lazy">
+        </div>
+        <div class="feature-card-body">
+          <span class="feature-num">ポイント 3</span>
+          <h3>専門員による最適なご提案</h3>
+          <p>「どの用具が合うかわからない」という場合もご安心ください。身体状況や住環境に合わせて、最適な用具選びをサポートします。</p>
+        </div>
       </div>
     </div>
   </section>
