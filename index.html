@@ -266,6 +266,15 @@
       text-align: center;
       padding: 12px;
     }
+    .img-wrap.clickable {
+      cursor: pointer;
+    }
+    .img-wrap.clickable img {
+      transition: transform 0.2s ease;
+    }
+    .img-wrap.clickable:hover img {
+      transform: scale(1.03);
+    }
     .badge-status {
       position: absolute;
       top: 10px;
@@ -277,6 +286,162 @@
       font-weight: bold;
       padding: 2px 10px;
       border-radius: 4px;
+      z-index: 2;
+    }
+    .badge-photos {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(17, 24, 39, 0.72);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-panel {
+      background: #ffffff;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 24, 39, 0.72);
+      color: #ffffff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover {
+      background: rgba(17, 24, 39, 0.92);
+    }
+    .modal-stage {
+      position: relative;
+      background: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      max-height: 60vh;
+      overflow: hidden;
+    }
+    .modal-stage img {
+      max-width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      display: block;
+    }
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: #111827;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .modal-nav:hover {
+      background: #ffffff;
+    }
+    .modal-nav.prev { left: 10px; }
+    .modal-nav.next { right: 10px; }
+    .modal-counter {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(17, 24, 39, 0.75);
+      color: #ffffff;
+      font-size: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .modal-thumbs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px 0;
+      overflow-x: auto;
+      justify-content: center;
+    }
+    .modal-thumb {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+    .modal-thumb.active, .modal-thumb:hover {
+      border-color: var(--btn-dark);
+      opacity: 1;
+    }
+    .modal-info {
+      padding: 16px 20px 22px;
+    }
+    .modal-info .category {
+      margin-bottom: 6px;
+    }
+    .modal-info h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .modal-info .price {
+      margin: 0 0 10px;
+      font-size: 21px;
+    }
+    .modal-info .desc {
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+      font-size: 14px;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+    .price .tax-label {
+      font-size: 14px;
+      font-weight: bold;
+      margin-left: 2px;
     }
     .card-body {
       padding: 16px 18px 18px;
@@ -511,9 +676,130 @@
     &copy; 株式会社市川家具センター / ウェルランド市川
   </footer>
 
+  <div id="photo-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="商品写真の詳細">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="閉じる">&times;</button>
+      <div class="modal-stage" id="modal-stage">
+        <button type="button" class="modal-nav prev" id="modal-prev" aria-label="前の写真">&lsaquo;</button>
+        <img id="modal-main-img" src="" alt="">
+        <button type="button" class="modal-nav next" id="modal-next" aria-label="次の写真">&rsaquo;</button>
+        <div class="modal-counter" id="modal-counter"></div>
+      </div>
+      <div class="modal-thumbs" id="modal-thumbs"></div>
+      <div class="modal-info">
+        <span class="category" id="modal-category"></span>
+        <h3 id="modal-title"></h3>
+        <p class="price" id="modal-price"></p>
+        <p class="desc" id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ★ここにGAS（ウェブアプリ）のURLを貼り付けてください
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyAGIJS4eOANiRrWBz3xhJPZFMopP1EKmrU4mgCfLhv1aahzgtoAT6YX6i2l3rcKaAb/exec';
+
+    let currentImages = [];
+    let currentIndex = 0;
+    let touchStartX = 0;
+
+    function formatPriceHtml(priceText) {
+      const m = String(priceText || '').match(/^(.*?)([（(](?:非課税|税込)[）)])$/);
+      if (m) {
+        return `${escapeHtml(m[1])}<span class="tax-label">${escapeHtml(m[2])}</span>`;
+      }
+      return escapeHtml(priceText);
+    }
+
+    function openModal(item) {
+      const images = Array.isArray(item.images) && item.images.length > 0
+        ? item.images
+        : (item.imageUrl ? [item.imageUrl] : []);
+      if (images.length === 0) return;
+
+      currentImages = images;
+      currentIndex = 0;
+
+      document.getElementById('modal-category').textContent = item.category || '';
+      document.getElementById('modal-title').textContent = item.name || '';
+      document.getElementById('modal-price').innerHTML = formatPriceHtml(item.priceText);
+      document.getElementById('modal-desc').textContent = item.description || '';
+
+      renderModalImage();
+
+      const thumbsEl = document.getElementById('modal-thumbs');
+      thumbsEl.innerHTML = '';
+      if (images.length > 1) {
+        thumbsEl.style.display = 'flex';
+        images.forEach((url, idx) => {
+          const thumb = document.createElement('img');
+          thumb.src = url;
+          thumb.alt = `${item.name} 写真${idx + 1}`;
+          thumb.className = 'modal-thumb' + (idx === 0 ? ' active' : '');
+          thumb.addEventListener('click', () => {
+            currentIndex = idx;
+            renderModalImage();
+          });
+          thumbsEl.appendChild(thumb);
+        });
+      } else {
+        thumbsEl.style.display = 'none';
+      }
+
+      document.getElementById('photo-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderModalImage() {
+      const mainImg = document.getElementById('modal-main-img');
+      mainImg.src = currentImages[currentIndex];
+      mainImg.alt = `商品写真 ${currentIndex + 1}`;
+
+      const hasMulti = currentImages.length > 1;
+      document.getElementById('modal-prev').style.display = hasMulti ? 'flex' : 'none';
+      document.getElementById('modal-next').style.display = hasMulti ? 'flex' : 'none';
+      const counter = document.getElementById('modal-counter');
+      counter.style.display = hasMulti ? 'block' : 'none';
+      counter.textContent = `${currentIndex + 1} / ${currentImages.length}`;
+
+      document.querySelectorAll('#modal-thumbs .modal-thumb').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    function stepModal(delta) {
+      if (currentImages.length <= 1) return;
+      currentIndex = (currentIndex + delta + currentImages.length) % currentImages.length;
+      renderModalImage();
+    }
+
+    function closeModal() {
+      document.getElementById('photo-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-prev').addEventListener('click', () => stepModal(-1));
+    document.getElementById('modal-next').addEventListener('click', () => stepModal(1));
+    document.getElementById('photo-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'photo-modal') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('photo-modal').classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') stepModal(-1);
+      if (e.key === 'ArrowRight') stepModal(1);
+    });
+    const modalStage = document.getElementById('modal-stage');
+    modalStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    modalStage.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        stepModal(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
 
     async function loadProducts() {
       const area = document.getElementById('product-area');
@@ -556,26 +842,38 @@
         grid.className = 'grid';
 
         items.forEach(item => {
+          const images = Array.isArray(item.images) && item.images.length > 0
+            ? item.images
+            : (item.imageUrl ? [item.imageUrl] : []);
+          const mainImage = images[0] || '';
+          const extraCount = images.length > 1 ? images.length - 1 : 0;
+
           const card = document.createElement('article');
           card.className = 'card';
           card.dataset.category = item.category;
 
           const badgeHtml = item.status === '商談中'
             ? '<span class="badge-status">商談中</span>' : '';
+          const extraBadgeHtml = extraCount > 0
+            ? `<span class="badge-photos">＋他${extraCount}枚</span>` : '';
 
-          const imgHtml = item.imageUrl
-            ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="no-img" style="display:none;">写真を読み込めませんでした</div>`
+          const imgHtml = mainImage
+            ? `<img src="${escapeHtml(mainImage)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="no-img" style="display:none;">写真を読み込めませんでした</div>`
             : '<div class="no-img">写真準備中</div>';
 
           card.innerHTML = `
-            <div class="img-wrap">${badgeHtml}${imgHtml}</div>
+            <div class="img-wrap${mainImage ? ' clickable' : ''}">${badgeHtml}${extraBadgeHtml}${imgHtml}</div>
             <div class="card-body">
               <span class="category">${escapeHtml(item.category)}</span>
               <h2 class="title">${escapeHtml(item.name)}</h2>
-              <p class="price">${escapeHtml(item.priceText)}</p>
+              <p class="price">${formatPriceHtml(item.priceText)}</p>
               <p class="desc">${escapeHtml(item.description)}</p>
             </div>
           `;
+
+          if (mainImage) {
+            card.querySelector('.img-wrap').addEventListener('click', () => openModal(item));
+          }
           grid.appendChild(card);
         });
 
