@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高品質な中古福祉用具の販売 | ウェルランド市川（静岡県富士市）</title>
+  <meta name="description" content="静岡県富士市のウェルランド市川（株式会社市川家具センター）による中古福祉用具の販売案内。車いす、歩行器、介護ベッドなど点検・洗浄・消毒済みの商品をお求めやすい価格でご提供します。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --band-bg: #f3f8f3;
+      --text: #333333;
+      --muted: #555555;
+      --border: #e5e7eb;
+      --accent-red: #d93025;
+      --accent-amber: #b45309;
+      --accent-amber-bg: #fef3c7;
+      --btn-dark: #374151;
+      --check-green: #2e7d32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+      -webkit-text-size-adjust: 100%;
+    }
+    header {
+      background: #ffffff;
+      padding: 40px 16px 28px;
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header .proposal-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--check-green);
+      background: var(--band-bg);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin: 0 0 12px;
+    }
+    header h1 {
+      font-size: 26px;
+      font-weight: bold;
+      color: var(--text);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+    header p.lead {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 680px;
+    }
+
+    .band {
+      background: var(--band-bg);
+      padding: 32px 16px;
+    }
+    .band-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .band-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0 0 18px;
+      color: var(--text);
+    }
+    .worry-list {
+      list-style: none;
+      padding: 20px 24px;
+      margin: 0 auto 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: left;
+      max-width: 660px;
+    }
+    .worry-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .worry-list li:last-child { margin-bottom: 0; }
+    .worry-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--check-green);
+      font-weight: bold;
+    }
+    .solve-lead {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent-red);
+      margin: 0;
+    }
+
+    .section-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 16px;
+    }
+    .section-heading {
+      text-align: center;
+      font-size: 21px;
+      font-weight: bold;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .section-sub {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+    .section-sub .red {
+      color: var(--accent-red);
+      font-weight: bold;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 20px;
+    }
+    .feature-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--check-green);
+      background: var(--band-bg);
+      padding: 2px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: bold;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      max-width: 1008px;
+      margin: 0 auto;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: var(--text);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--btn-dark); }
+    .filter-btn.active {
+      background: var(--btn-dark);
+      border-color: var(--btn-dark);
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.hidden { display: none; }
+    .img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .no-img {
+      color: #6b7280;
+      font-size: 13px;
+      text-align: center;
+      padding: 12px;
+    }
+    .badge-status {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid #f59e0b;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+    .category {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f3f4f6;
+      color: #4b5563;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .title {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0 0 6px;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--accent-red);
+      margin: 0 0 10px;
+    }
+    .desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+      line-height: 1.6;
+    }
+    .status-msg {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--band-bg);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-section {
+      background: var(--band-bg);
+      padding: 40px 16px;
+      text-align: center;
+    }
+    .contact-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .contact-section h2 {
+      font-size: 19px;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    .contact-section p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .tel-btn {
+      display: inline-block;
+      background: var(--btn-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 12px 32px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      transition: opacity 0.15s;
+    }
+    .tel-btn:hover { opacity: 0.9; }
+    .shop-info {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .buyback-notice {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: left;
+    }
+    .buyback-notice strong {
+      display: block;
+      color: var(--accent-red);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 12px;
+      color: #6b7280;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .features-grid, .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+    @media (max-width: 600px) {
+      header { padding: 26px 14px 20px; }
+      header h1 { font-size: 21px; }
+      header p.lead { font-size: 14px; text-align: left; }
+      .band { padding: 24px 12px; }
+      .band-title { font-size: 18px; }
+      .worry-list { padding: 16px; }
+      .worry-list li { font-size: 14px; }
+      .solve-lead { font-size: 16px; }
+      .section-wrap { padding: 28px 12px; }
+      .section-heading { font-size: 19px; }
+      .section-sub { text-align: left; }
+      .features-grid, .grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .filter-bar { justify-content: flex-start; gap: 6px; margin-bottom: 18px; }
+      .filter-btn { padding: 6px 12px; font-size: 13px; }
+      .tel-btn { width: 100%; max-width: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="proposal-tag">ウェルランド市川からの新しいご提案</p>
+    <h1>高品質な「中古福祉用具」の<br>販売をはじめました。</h1>
+    <p class="lead">車いす、歩行器、介護ベッドなど。専門店ならではの高品質な中古福祉用具を、お求めやすい価格でご提供します。</p>
+  </header>
+
+  <section class="band">
+    <div class="band-inner">
+      <h2 class="band-title">こんなお悩みありませんか？</h2>
+      <ul class="worry-list">
+        <li>介護用品が必要になったけれど、新品で揃えると費用がかさむ…</li>
+        <li>介護保険の枠がいっぱいで、自費でレンタル・購入しなければならない</li>
+        <li>中古でもいいけど、衛生面や品質、安全性が心配…</li>
+      </ul>
+      <p class="solve-lead">そのお悩み、ウェルランド市川の中古販売が解決します！</p>
+    </div>
+  </section>
+
+  <section class="section-wrap">
+    <h2 class="section-heading">ウェルランド市川が選ばれる理由</h2>
+    <p class="section-sub">レンタル事業で培った経験と専門知識で、安心してお使いいただける用具をお届けします。</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-num">ポイント 1</span>
+        <h3>プロによる徹底メンテナンス</h3>
+        <p>レンタル事業で培ったノウハウを活かし、専門スタッフがしっかりと点検・洗浄・消毒を行っています。安心してすぐにお使いいただけます。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num">ポイント 2</span>
+        <h3>お求めやすい価格設定</h3>
+        <p>高品質な用具を、中古ならではのリーズナブルな価格でご提供。ご家庭の経済的なご負担を軽減するお手伝いをいたします。</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num">ポイント 3</span>
+        <h3>専門員による最適なご提案</h3>
+        <p>「どの用具が合うかわからない」という場合もご安心ください。身体状況や住環境に合わせて、最適な用具選びをサポートします。</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <main class="section-wrap">
+    <h2 class="section-heading">販売中の商品一覧</h2>
+    <p class="section-sub">掲載中の商品はすべて<span class="red">1点限り</span>となります。ご来店の前にお電話で在庫をご確認いただくと確実です。</p>
+
+    <div id="filter-bar" class="filter-bar" style="display:none;"></div>
+    <div id="product-area">
+      <div class="status-msg">最新の商品情報を読み込んでいます…</div>
+    </div>
+  </main>
+
+  <section class="contact-section">
+    <div class="contact-inner">
+      <h2>お問い合わせ・店頭確認</h2>
+      <p>商品のサイズ感や状態のご質問、取り置きのご相談はお電話にて承ります。</p>
+      <a class="tel-btn" href="tel:0545537003">TEL：0545-53-7003</a>
+      <div class="shop-info">
+        <strong>ウェルランド市川（株式会社市川家具センター）</strong><br>
+        〒417-0048 静岡県富士市高島町21番地
+      </div>
+      <div class="buyback-notice">
+        <strong>※買取業務に関するお知らせ</strong>
+        誠に恐れ入りますが、当店では中古福祉用具の買取業務は取り扱っておりません。
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 株式会社市川家具センター / ウェルランド市川
+  </footer>
+
+  <script>
+    // ★ここにGAS（ウェブアプリ）のURLを貼り付けてください
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyAGIJS4eOANiRrWBz3xhJPZFMopP1EKmrU4mgCfLhv1aahzgtoAT6YX6i2l3rcKaAb/exec';
+
+    async function loadProducts() {
+      const area = document.getElementById('product-area');
+      const filterBar = document.getElementById('filter-bar');
+
+      if (!GAS_API_URL || GAS_API_URL.includes('ここにGAS')) {
+        area.innerHTML = '<div class="status-msg">GASのウェブアプリURLがまだ設定されていません。index.html内の GAS_API_URL を設定してください。</div>';
+        return;
+      }
+
+      try {
+        const res = await fetch(GAS_API_URL);
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+        const items = data.items || [];
+        const categories = data.categories || [];
+
+        if (items.length === 0) {
+          area.innerHTML = '<div class="status-msg">現在公開中の商品はありません。お電話にてお問い合わせください。</div>';
+          return;
+        }
+
+        if (categories.length > 1) {
+          filterBar.style.display = 'flex';
+          filterBar.innerHTML = '<button class="filter-btn active" data-cat="all">すべて</button>' +
+            categories.map(c => `<button class="filter-btn" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
+
+          filterBar.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('filter-btn')) return;
+            const cat = e.target.dataset.cat;
+            filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            document.querySelectorAll('.card').forEach(card => {
+              card.classList.toggle('hidden', cat !== 'all' && card.dataset.category !== cat);
+            });
+          });
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+
+        items.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.dataset.category = item.category;
+
+          const badgeHtml = item.status === '商談中'
+            ? '<span class="badge-status">商談中</span>' : '';
+
+          const imgHtml = item.imageUrl
+            ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div class="no-img" style="display:none;">写真を読み込めませんでした</div>`
+            : '<div class="no-img">写真準備中</div>';
+
+          card.innerHTML = `
+            <div class="img-wrap">${badgeHtml}${imgHtml}</div>
+            <div class="card-body">
+              <span class="category">${escapeHtml(item.category)}</span>
+              <h2 class="title">${escapeHtml(item.name)}</h2>
+              <p class="price">${escapeHtml(item.priceText)}</p>
+              <p class="desc">${escapeHtml(item.description)}</p>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        area.innerHTML = '';
+        area.appendChild(grid);
+      } catch (err) {
+        area.innerHTML = '<div class="status-msg">商品情報の読み込みに失敗しました。しばらく経ってから再読み込みしてください。</div>';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
