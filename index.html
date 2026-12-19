@@ -8,26 +8,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ウェルランド市川（株式会社市川家具センター）",
+    "description": "静岡県富士市のウェルランド市川による中古の福祉用具（介護ベッド・車いす・歩行器など）の販売案内。専門スタッフが点検・洗浄・消毒を行った商品をご提供します。",
+    "telephone": "+81-545-53-7003",
+    "address": {
+      "@type": "PostalAddress",
+      "postalCode": "417-0048",
+      "addressRegion": "静岡県",
+      "addressLocality": "富士市",
+      "streetAddress": "高島町21番地",
+      "addressCountry": "JP"
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #ffffff;
       --band-bg: #f3f8f3;
-      --text: #333333;
-      --muted: #555555;
-      --border: #e5e7eb;
-      --accent-red: #d93025;
-      --accent-amber: #b45309;
+      --text: #1f2937;
+      --muted: #374151;
+      --border: #d1d5db;
+      --accent-red: #c62828;
+      --accent-amber: #92400e;
       --accent-amber-bg: #fef3c7;
-      --btn-dark: #374151;
-      --check-green: #2e7d32;
+      --btn-dark: #1f2937;
+      --check-green: #1b5e20;
     }
     * { box-sizing: border-box; }
+    :focus-visible {
+      outline: 3px solid var(--check-green);
+      outline-offset: 2px;
+    }
     body {
       margin: 0;
+      font-size: 16px;
       font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
       color: var(--text);
       background: var(--bg);
-      line-height: 1.75;
+      line-height: 1.8;
       -webkit-text-size-adjust: 100%;
     }
     .hero-banner {
@@ -52,7 +74,7 @@
     }
     header .proposal-tag {
       display: inline-block;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: bold;
       color: var(--check-green);
       background: var(--band-bg);
@@ -68,7 +90,7 @@
       line-height: 1.45;
     }
     header p.lead {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--muted);
       margin: 0 auto;
       max-width: 680px;
@@ -103,7 +125,7 @@
       position: relative;
       padding-left: 24px;
       margin-bottom: 10px;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--text);
     }
     .worry-list li:last-child { margin-bottom: 0; }
@@ -136,7 +158,7 @@
     }
     .section-sub {
       text-align: center;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--muted);
       margin: 0 0 24px;
     }
@@ -191,7 +213,7 @@
       color: var(--text);
     }
     .feature-card p {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--muted);
       margin: 0;
       line-height: 1.65;
@@ -212,12 +234,13 @@
       margin-bottom: 24px;
     }
     .filter-btn {
-      border: 1px solid #d1d5db;
+      border: 1px solid #9ca3af;
       background: #ffffff;
       color: var(--text);
-      padding: 7px 18px;
+      padding: 9px 20px;
+      min-height: 44px;
       border-radius: 999px;
-      font-size: 14px;
+      font-size: 15px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
@@ -453,15 +476,15 @@
     .category {
       display: inline-block;
       align-self: flex-start;
-      background: #f3f4f6;
-      color: #4b5563;
-      font-size: 12px;
+      background: #e5e7eb;
+      color: #1f2937;
+      font-size: 13px;
       padding: 2px 8px;
       border-radius: 4px;
       margin-bottom: 8px;
     }
     .title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: bold;
       margin: 0 0 6px;
       color: var(--text);
@@ -469,13 +492,13 @@
       word-break: break-word;
     }
     .price {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: bold;
       color: var(--accent-red);
       margin: 0 0 10px;
     }
     .desc {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--muted);
       margin: 0;
       flex: 1;
@@ -533,25 +556,58 @@
       margin-bottom: 24px;
     }
     .buyback-notice {
-      background: #ffffff;
-      border: 1px solid var(--border);
+      background: #fff8f7;
+      border: 1px solid #fecaca;
+      border-left: 5px solid var(--accent-red);
       border-radius: 6px;
       padding: 16px 20px;
-      font-size: 13px;
-      color: var(--muted);
+      margin: 0 auto 24px;
+      font-size: 15px;
+      color: var(--text);
       text-align: left;
+      line-height: 1.7;
     }
     .buyback-notice strong {
       display: block;
       color: var(--accent-red);
-      font-size: 14px;
+      font-size: 16px;
       margin-bottom: 4px;
+    }
+    .map-wrap {
+      margin: 24px auto 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      display: block;
+    }
+    .map-link {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 9px 20px;
+      min-height: 44px;
+      line-height: 24px;
+      border: 1px solid var(--btn-dark);
+      border-radius: 6px;
+      color: var(--btn-dark);
+      background: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .map-link:hover {
+      background: #f3f4f6;
     }
     footer {
       text-align: center;
       padding: 20px 16px;
-      font-size: 12px;
-      color: #6b7280;
+      font-size: 13px;
+      color: #374151;
       background: #ffffff;
       border-top: 1px solid var(--border);
     }
@@ -587,7 +643,7 @@
 </head>
 <body>
   <div class="hero-banner">
-    <img src="hero.jpg" alt="明るい部屋に設置された介護ベッドのイメージ">
+    <img src="hero.webp" alt="明るい部屋に設置された介護ベッドのイメージ" decoding="async" fetchpriority="high">
   </div>
   <header>
     <p class="proposal-tag">ウェルランド市川からの新しいご提案</p>
@@ -613,7 +669,7 @@
     <div class="features-grid">
       <div class="feature-card">
         <div class="feature-img">
-          <img src="feature-maintenance.jpg" alt="専門スタッフによる車いすの点検・洗浄・消毒" loading="lazy">
+          <img src="feature-maintenance.webp" alt="点検・洗浄・消毒を終えた清潔な車いすと作業台" loading="lazy" decoding="async">
         </div>
         <div class="feature-card-body">
           <span class="feature-num">ポイント 1</span>
@@ -623,7 +679,7 @@
       </div>
       <div class="feature-card">
         <div class="feature-img">
-          <img src="feature-price.jpg" alt="整備された中古の車いすと歩行器" loading="lazy">
+          <img src="feature-price.webp" alt="整備された中古の車いすと歩行器" loading="lazy" decoding="async">
         </div>
         <div class="feature-card-body">
           <span class="feature-num">ポイント 2</span>
@@ -633,7 +689,7 @@
       </div>
       <div class="feature-card">
         <div class="feature-img">
-          <img src="feature-consult.jpg" alt="専門員による福祉用具選びのご相談" loading="lazy">
+          <img src="feature-consult.webp" alt="明るい店内のご相談テーブルと歩行器" loading="lazy" decoding="async">
         </div>
         <div class="feature-card-body">
           <span class="feature-num">ポイント 3</span>
@@ -660,15 +716,25 @@
     <div class="contact-inner">
       <h2>お問い合わせ・店頭確認</h2>
       <p>商品のサイズ感や状態のご質問、取り置きのご相談はお電話にて承ります。</p>
+      <div class="buyback-notice">
+        <strong>※買取業務に関するお知らせ</strong>
+        誠に恐れ入りますが、当店では中古福祉用具の買取業務は取り扱っておりません。販売のみのご案内となります。
+      </div>
       <a class="tel-btn" href="tel:0545537003">TEL：0545-53-7003</a>
       <div class="shop-info">
         <strong>ウェルランド市川（株式会社市川家具センター）</strong><br>
         〒417-0048 静岡県富士市高島町21番地
       </div>
-      <div class="buyback-notice">
-        <strong>※買取業務に関するお知らせ</strong>
-        誠に恐れ入りますが、当店では中古福祉用具の買取業務は取り扱っておりません。
+      <div class="map-wrap">
+        <iframe
+          title="ウェルランド市川（静岡県富士市高島町21番地）の地図"
+          src="https://maps.google.com/maps?q=静岡県富士市高島町21番地&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
       </div>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=静岡県富士市高島町21番地" target="_blank" rel="noopener noreferrer">Googleマップで大きく開く</a>
     </div>
   </section>
 
